@@ -18,6 +18,7 @@ require("noice").setup({
 ## Show @recording messages
 
 Show as a notify message
+
 ```lua
   local noice = require("noice")
   noice.setup({
@@ -31,6 +32,7 @@ Show as a notify message
 ```
 
 Or show in the statusline
+
 ```lua
 require("lualine").setup({
   sections = {
@@ -46,6 +48,7 @@ require("lualine").setup({
 ```
 
 ## Display the Cmdline and Popupmenu Together
+
 ![image](https://user-images.githubusercontent.com/292349/193823421-05ca391a-aa31-4ede-b3e0-f27bc74cec7e.png)
 
 ```lua
@@ -84,6 +87,7 @@ require("lualine").setup({
 ```
 
 ## Classic Cmdline
+
 ![image](https://user-images.githubusercontent.com/292349/193685528-5622339d-f620-489e-ab05-178e868619dd.png)
 
 ```lua
@@ -95,6 +99,7 @@ require("lualine").setup({
 ```
 
 ## Hide `written` messages
+
 ```lua
   require("noice").setup({
     routes = {
@@ -151,6 +156,7 @@ require("lualine").setup({
 ```
 
 ## Hide Search Virtual Text
+
 ```lua
   require("noice").setup({
     routes = {
@@ -158,6 +164,23 @@ require("lualine").setup({
         filter = {
           event = "msg_show",
           kind = "search_count",
+        },
+        opts = { skip = true },
+      },
+    },
+  })
+```
+
+## Hide `written` messages
+
+```lua
+  require("noice").setup({
+    routes = {
+      {
+        filter = {
+          event = "msg_show",
+          kind = "",
+          find = "written",
         },
         opts = { skip = true },
       },
