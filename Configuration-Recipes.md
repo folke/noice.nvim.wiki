@@ -34,3 +34,22 @@
     },
   })
 ```
+
+## Use a Classic Bottom Cmdline for Search
+
+![image](https://user-images.githubusercontent.com/292349/193684846-b9b01dc8-377d-4960-8ae4-083a0d5c5581.png)
+
+```lua
+  require("noice").setup({
+    routes = {
+      {
+        filter = {
+          event = "cmdline",
+          find = "^%s*[/?]",
+        },
+        view = "cmdline",
+      },
+    },
+  })
+
+```
