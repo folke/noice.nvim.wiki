@@ -1,3 +1,14 @@
+## Classic Cmdline
+![image](https://user-images.githubusercontent.com/292349/193685528-5622339d-f620-489e-ab05-178e868619dd.png)
+
+```lua
+  require("noice").setup({
+    cmdline = {
+      view = "cmdline",
+    },
+  })
+```
+
 ## Hide `written` messages
 ```lua
   require("noice").setup({
