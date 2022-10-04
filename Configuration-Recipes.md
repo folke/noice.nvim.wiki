@@ -1,3 +1,41 @@
+## Display the Cmdline and Popupmenu Together
+![image](https://user-images.githubusercontent.com/292349/193823421-05ca391a-aa31-4ede-b3e0-f27bc74cec7e.png)
+
+```lua
+  require("noice").setup({
+    views = {
+      cmdline_popup = {
+        position = {
+          row = 5,
+          col = "50%",
+        },
+        size = {
+          width = 60,
+          height = "auto",
+        },
+      },
+      popupmenu = {
+        relative = "editor",
+        position = {
+          row = 8,
+          col = "50%",
+        },
+        size = {
+          width = 60,
+          height = 10,
+        },
+        border = {
+          style = "rounded",
+          padding = { 0, 1 },
+        },
+        win_options = {
+          winhighlight = { Normal = "Normal", FloatBorder = "DiagnosticInfo" },
+        },
+      },
+    },
+  })
+```
+
 ## Classic Cmdline
 ![image](https://user-images.githubusercontent.com/292349/193685528-5622339d-f620-489e-ab05-178e868619dd.png)
 
