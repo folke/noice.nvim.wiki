@@ -1,3 +1,33 @@
+## Show @recording messages
+
+Show as a notify message
+```lua
+  local noice = require("noice")
+  noice.setup({
+    routes = {
+      {
+        view = "notify",
+        filter = { event = "msg_showmode" },
+      },
+    },
+  })
+```
+
+Or show in the statusline
+```lua
+require("lualine").setup({
+  sections = {
+    lualine_x = {
+      {
+        require("noice").api.statusline.mode.get,
+        cond = require("noice").api.statusline.mode.has,
+        color = { fg = "#ff9e64" },
+      }
+    },
+  },
+})
+```
+
 ## Display the Cmdline and Popupmenu Together
 ![image](https://user-images.githubusercontent.com/292349/193823421-05ca391a-aa31-4ede-b3e0-f27bc74cec7e.png)
 
