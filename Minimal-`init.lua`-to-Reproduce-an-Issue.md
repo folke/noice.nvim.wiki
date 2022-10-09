@@ -42,3 +42,5 @@ load_plugins()
 require("packer").sync()
 vim.cmd([[autocmd User PackerComplete ++once echo "Ready!" | lua load_config()]])
 ```
+
+To test the minimal config, save the file as `minimal.lua` and run `nvim -u minimal.lua`
