@@ -132,3 +132,18 @@ require("lualine").setup({
   })
 
 ```
+
+## Hide Search Virtual Text
+```lua
+  require("noice").setup({
+    routes = {
+      {
+        filter = {
+          event = "msg_show",
+          kind = "search_count",
+        },
+        opts = { skip = true },
+      },
+    },
+  })
+```
