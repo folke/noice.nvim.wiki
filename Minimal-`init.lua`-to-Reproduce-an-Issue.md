@@ -29,9 +29,9 @@ local function load_plugins()
   })
 end
 _G.load_config = function()
-  require("noice").setup()
   vim.opt.termguicolors = true
   vim.cmd([[colorscheme tokyonight]])
+  require("noice").setup()
   -- ADD INIT.LUA SETTINGS THAT ARE _NECESSARY_ FOR REPRODUCING THE ISSUE
 end
 if vim.fn.isdirectory(install_path) == 0 then
