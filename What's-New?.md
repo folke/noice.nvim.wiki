@@ -34,6 +34,7 @@ Every view can have a custom formatter. https://github.com/folke/noice.nvim#-for
 
 ## Other
 
+- Noice can now route messages from `vim.notify`
 - When a fake cursor is visible, we now hide the real cursor.
 - Added health checks
 - Lots of highlight groups for theme developers
