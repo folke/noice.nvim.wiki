@@ -1,6 +1,6 @@
 ## Mini View
 
-A new view similar to [figet.nvim](https://github.com/j-hui/fidget.nvim) and [notifier.nvim](https://github.com/vigoux/notifier.nvim)
+A new view similar to [figet.nvim](https://github.com/j-hui/fidget.nvim) and [notifier.nvim](https://github.com/vigoux/notifier.nvim).
 
 ### Lsp Progress
 
@@ -20,3 +20,22 @@ A new view similar to [figet.nvim](https://github.com/j-hui/fidget.nvim) and [no
 ## Telescope Integration
 ![image](https://user-images.githubusercontent.com/292349/197198470-5494bb40-ba11-431e-99b5-19121705eabf.png)
 
+## Custom Formatters
+
+Every view can have a custom formatter. https://github.com/folke/noice.nvim#-formatting
+
+## `notify-send`
+
+`notify_send` can now be used as a destination to enable desktop notifications.
+
+## Scrollbars & matched text for the Popupmenu
+
+![image](https://user-images.githubusercontent.com/292349/197200602-08383af0-ce4a-46db-bba1-5091f5671bd4.png)
+
+## Other
+
+- When a fake cursor is visible, we now hide the real cursor.
+- Added health checks
+- Lots of highlight groups for theme developers
+- Noice now detects event loops and shuts down automatically when appropriate.
+- Better handling of errors caused by displaying errors
