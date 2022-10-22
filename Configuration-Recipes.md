@@ -120,17 +120,17 @@ require("lualine").setup({
 
 ```lua
   require("noice").setup({
-    routes = {
-      {
-        filter = {
-          event = "cmdline",
-          find = "^%s*[/?]",
+    cmdline = {
+      format = {
+        search_down = {
+          view = "cmdline",
         },
-        view = "cmdline",
+        search_up = {
+          view = "cmdline",
+        },
       },
     },
   })
-
 ```
 
 ## Hide Search Virtual Text
