@@ -167,6 +167,22 @@ Noice by default skips these messages. But to enable it, use this snippet.
     },
   })
 ```
+If you wish to have the `showmode` messages displayed in statusline, use the
+following snippet (Written for lualine)
+
+```lua
+require("lualine").setup({
+  sections = {
+    lualine_x = {
+      {
+        require("noice").api.statusline.mode.get,
+        cond = require("noice").api.statusline.mode.has,
+        color = { fg = "#ff9e64" },
+      }
+    },
+  },
+})
+```
 
 ## Commands & key press
 
@@ -249,6 +265,16 @@ Here is a snippet that customizes `[$/progress]` by taking advantage of
 `opts.title` and the lsp token. This snippet cuts off any recurring
 notifications of the same kind.
 
+**Please note:** This snippet overrides the progress handler. So you will need
+to disable `noice`'s handling of the same:
+```lua
+require("noice").setup({
+    lsp = { progress = { enabled = false }}
+})
+
+```
+
+
 ```lua
 local null_ls_token = nil
 local ltex_token = nil
@@ -286,4 +312,12 @@ vim.lsp.handlers['$/progress'] = function(_, result, ctx)
         title = value.title,
     })
 end
+```
+If you wish to only reduce the notifications from `ltex-ls` and still preserve
+`noice` lsp_progress implementation, simply change the diagnostic config
+
+```lua
+ vim.diagnostic.config({
+     update_in_insert = false
+  })
 ```
