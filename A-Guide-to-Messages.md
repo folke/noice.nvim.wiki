@@ -1,6 +1,6 @@
 # Messages and notifications in Neovim
 
-The message area in vim/neovim displays a large variety of notifiactions. Some are
+The message area in vim/neovim displays a large variety of notifications. Some are
 triggered by vim's internal functionality and others are dispatched by error
 handlers, echo/print calls, command output, tools such as LSP, external plugins etc...
 
@@ -21,16 +21,16 @@ and the screen is about to be redrawn:
   the window, or runs into the 'showcmd' or 'ruler' output.
 ```
 
-When `cmdheight` > 0, its possible that many of these messages are
+When `cmdheight` > 0, it's possible that many of these messages are
 ignored or entirely unnoticed by users as many of motion and other
 key-press make these messages disappear.
 
-Neovim also has `nvim_ui_attach` api method to handle/override ui events and related functions.
-When using GUI-neovim (with approproite UI features) or any plugin that makes
-use of external UI api, neovim hands over these messages via `ext-messages`.
+Neovim also has `nvim_ui_attach` Api method to handle/override Ui events and related functions.
+When using GUI-neovim (with appropriate UI features) or any plugin that makes
+use of external UI Api, neovim hands over these messages via `ext-messages`.
 Check `:help ui-messages` (or skip head).
 This plugin handles the `ext-messages` using various views. For more information
-on the specfics check `:help noice.nvim-views`
+on the specifics check `:help noice.nvim-views`
 
 This guide is a best effort collection of tips and tricks to customize/hide both
 `messages` and `ui-messages` for both using Neovim's internal systems and
@@ -68,7 +68,7 @@ Set (`:set shortmess=`, `vim.o.shortmess=`) or append (`:set shortmess+=`,
 Check [`:help shortmess`](https://neovim.io/doc/user/options.html#'shortmess') for a full list of flags. Neovim defaults to `filnxtToOF`
 
 For external UI and noice, these messages are of event `msg_show`. This event
-categorizes the messsages using the key `kind`.
+categorizes the messages using the key `kind`.
 
 ```help
 	    Name indicating the message kind:
@@ -115,7 +115,7 @@ require("noice").setup({
 ```
 
 - Avoid search messages. Noice by default uses virttext, this snippets also
-  disables that
+  disables that.
 
 ```lua
 require("noice").setup({
@@ -131,7 +131,7 @@ require("noice").setup({
   })
 ```
 
-- Avoid all messages with kind ""
+- Avoid all messages with kind `""`
 
 ```lua
 
@@ -152,7 +152,7 @@ require("noice").setup({
 ## Showmode
 
 Vim option `showmode` is responsible for messages such as `--INSERT`
-For external UI, this correspondes to event `msg_showmode` which also handles
+For external UI, this corresponds to event `msg_showmode` which also handles
 Macros messages such as `recording @`
 
 Noice by default skips these messages. But to enable it, use this snippet.
@@ -172,7 +172,7 @@ Noice by default skips these messages. But to enable it, use this snippet.
 
 Depending on the definition, vim/neovim commands ([`:help command`](https://neovim.io/doc/user/map.html#%3Acommand)) and key mappings ([`:help map`](https://neovim.io/doc/user/map.html#%3Amap)) produce output in the command area.
 
-The simplest way of avoiding these is to add the `:silent` modifier for commands.
+The simplest way of avoiding these messages is to add the `:silent` modifier for commands.
 
 For keymaps, use the `<silent>` flag when defining.
 Eg: `imap <silent> 'key' 'key or command'`
@@ -196,21 +196,21 @@ avoid help prompts and key press messages as follows:
 ## vim.notify
 
 The default vim.notify simply parses the message to determine the importance
-based on `vim.log.levels`. For errors it uses the default lua error handling. It
+based on `vim.log.levels`. For errors, it uses the default lua error handling. It
 uses `:lua print` for the rest. So, the ui-message event would be `msg_show` and
 kind is `""`
 
 Use one of the snippets defined earlier to reroute those messages.
 
 Plugins that override `vim.notify` such as `nvim-notify` or `noice` take
-advantage of `opts` key passed to `vim.notify(msg, level,{opts})` to categorie
+advantage of `opts` key passed to `vim.notify(msg, level,{opts})` to categories
 and stylize the notification and then render as a popup or virttext.
 
-One of the keys that can help idenfity and filter the messages is `opts.title`
+One of the keys that can help identity and filter the messages is `opts.title`
 (if set).
 
 `noice` by default overrides `vim.notify` and redirects it either to
-`nvim-notify` or its custm `mini` view, which is a virttext rendering similar to
+`nvim-notify` or its custom `mini` view, which is a virttext rendering similar to
 `notifier.nvim` and `fidget.nvim`.
 
 An example snippet to reroute long notifications to splits
@@ -233,14 +233,14 @@ require("noice").setup({
 ## Lsp Messages
 
 Neovim LSP client uses handler functions to manage various requests. This
-include `[$/progress]` for LSP progress updates, `[window/showMessage]` to
+includes `[$/progress]` for LSP progress updates, `[window/showMessage]` to
 display messages notified by the server and other calls to update on job status.
 
 Neovim LSP client uses `vim.notify` for many such use cases. Since `noice` by
 default overrides `vim.notify`, you can customize them similar to the previous
 snippet.
 
-Methods `[$/progress]` and `[window/showMessage]` are overriden by `noice` .
+Methods `[$/progress]` and `[window/showMessage]` are overridden by `noice`.
 
 Some language servers such as ltex-ls and null-ls provide various notifications,
 which many users find to be excessive.
