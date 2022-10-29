@@ -1,4 +1,4 @@
-# A Guide to messages
+# Messages and notifications in Neovim
 
 The message area in vim/neovim displays a large variety of notifiactions. Some are
 triggered by vim's internal functionality and others are dispatched by error
