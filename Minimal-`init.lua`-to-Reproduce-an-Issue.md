@@ -1,46 +1,46 @@
 Please provide a minimal `init.lua` based off the following template:
 
 ```lua
-vim.cmd([[set runtimepath=$VIMRUNTIME]])
-vim.cmd([[set packpath=/tmp/nvim/site]])
-local package_root = "/tmp/nvim/site/pack"
-local install_path = package_root .. "/packer/start/packer.nvim"
-local function load_plugins()
-  require("packer").startup({
-    {
-      "wbthomason/packer.nvim",
-      {
-        "folke/noice.nvim",
-        requires = {
-          "MunifTanjim/nui.nvim",
-          "rcarriga/nvim-notify",
-        },
-      },
-      {
-        "folke/tokyonight.nvim",
-      },
-      -- ADD PLUGINS THAT ARE _NECESSARY_ FOR REPRODUCING THE ISSUE
-    },
-    config = {
-      package_root = package_root,
-      compile_path = install_path .. "/plugin/packer_compiled.lua",
-      display = { non_interactive = true },
-    },
+local root = vim.fn.fnamemodify("./.repro", ":p")
+
+-- set stdpaths to use .repro
+for _, name in ipairs({ "config", "data", "state", "cache" }) do
+  vim.env[("XDG_%s_HOME"):format(name:upper())] = root .. "/" .. name
+end
+
+-- bootstrap lazy
+local lazypath = root .. "/plugins/lazy.nvim"
+if not vim.loop.fs_stat(lazypath) then
+  vim.fn.system({
+    "git",
+    "clone",
+    "--filter=blob:none",
+    "--single-branch",
+    "https://github.com/folke/lazy.nvim.git",
+    lazypath,
   })
 end
-_G.load_config = function()
-  vim.opt.termguicolors = true
-  vim.cmd([[colorscheme tokyonight]])
-  require("noice").setup()
-  -- ADD INIT.LUA SETTINGS THAT ARE _NECESSARY_ FOR REPRODUCING THE ISSUE
-end
-if vim.fn.isdirectory(install_path) == 0 then
-  print("Installing Noice and dependencies.")
-  vim.fn.system({ "git", "clone", "--depth=1", "https://github.com/wbthomason/packer.nvim", install_path })
-end
-load_plugins()
-require("packer").sync()
-vim.cmd([[autocmd User PackerComplete ++once echo "Ready!" | lua load_config()]])
+vim.opt.runtimepath:prepend(lazypath)
+
+-- install plugins
+local plugins = {
+  "folke/tokyonight.nvim",
+  {
+    "folke/noice.nvim",
+    dependencies = {
+      "MunifTanjim/nui.nvim",
+      "rcarriga/nvim-notify",
+    },
+  },
+}
+require("lazy").setup(plugins, {
+  root = root .. "/plugins",
+})
+
+-- add anything else here
+vim.opt.termguicolors = true
+vim.cmd([[colorscheme tokyonight]])
+require("noice").setup()
 ```
 
 To test the minimal config, save the file as `minimal.lua` and run `nvim -u minimal.lua`
